@@ -2,6 +2,7 @@
 
 #### End Goal: Create virtualized network capable of performing network monitoring and analysis from a single machine. For this example, I will be using VMware Workstation on Linux. The process is the same for VMware workstation on Windows. The process is slightly different on VMware Fusions. 
 
+
 #### Disclaimer:
 * I will not be posting specific instructions for VMware Fusions or Oracle Virtualbox, but will have a link to a page explaining how to configure virtual networks in both. 
 * [VMware Fusions - Setting up Virtual Networks](https://pubs.vmware.com/fusion-5/index.jsp?topic=%2Fcom.vmware.fusion.help.doc%2FGUID-C5837B81-9509-4F1B-9572-0EC0CFA87563.html)
@@ -31,7 +32,7 @@ At the end of this guide, you will have 3 separate networks with a separate VM i
 All you need to do at the end, is add your desired VM to the virtual 'LAN' network and you'll be able to monitor all incoming/outoging traffic to all VMs in that network using the SecurityOnion VM, allowing for you to experiment with various NSM tools. To do so, add a network interface to your desired VM, and set that interface to be connected to the 'LAN' LAN Segment.
 
 ### Network Design:
-![Network design](http://imgur.com/Kw4XLRU)
+[PIC - Network design](http://imgur.com/Kw4XLRU)
 
 We will be creating 3 different virtual networks, 'WAN', 'LAN', and 'NSM-network'.
 
