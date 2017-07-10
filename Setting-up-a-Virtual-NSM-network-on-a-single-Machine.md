@@ -7,6 +7,8 @@
 * [VMware Fusions - Setting up Virtual Networks](https://pubs.vmware.com/fusion-5/index.jsp?topic=%2Fcom.vmware.fusion.help.doc%2FGUID-C5837B81-9509-4F1B-9572-0EC0CFA87563.html)
 * [Creating Virtual Networks using Virtualbox - BrianLinkletter](http://www.brianlinkletter.com/how-to-use-virtualbox-to-emulate-a-network/) - Please note this method requires Graphical Network Simulator 3(GNS3)
 * [VirtualBox Documentation - Internal Networking](https://www.virtualbox.org/manual/ch06.html) - This notes that it seems to be possible to do the exact same thing we do here with Workstation with VirtualBox, under section 6.6 .
+* Pictures don't seem to render on github wiki pages, so I've linked to the respective images with the 'PIC' distinction.
+
 
 ### Background links
 * [Video on what Bro is](https://www.youtube.com/watch?v=BBl0yaUdq4c)
@@ -29,7 +31,7 @@ At the end of this guide, you will have 3 separate networks with a separate VM i
 All you need to do at the end, is add your desired VM to the virtual 'LAN' network and you'll be able to monitor all incoming/outoging traffic to all VMs in that network using the SecurityOnion VM, allowing for you to experiment with various NSM tools. To do so, add a network interface to your desired VM, and set that interface to be connected to the 'LAN' LAN Segment.
 
 ### Network Design:
-![Network design](http://imgur.com/a/XPqot)
+[PIC - Network design](http://imgur.com/a/XPqot)
 
 We will be creating 3 different virtual networks, 'WAN', 'LAN', and 'NSM-network'.
 
@@ -85,7 +87,7 @@ Create a new VM using the following settings in VMware Workstation:
 
 
 It should look like this: 
-![VMware configuration results](http://imgur.com/dB7XJHo)
+[PIC - VMware configuration results](http://imgur.com/dB7XJHo)
 
 
 Now that the network interfaces have been added, let's install and configure pfSense.
@@ -95,13 +97,13 @@ Upon booting pfSense, you'll be asked how it should boot, don't touch anything, 
 
 
 Then, it should dump you on this screen: 
-![pfSense prompt](http://imgur.com/905e5UI)
+[PIC - pfSense prompt](http://imgur.com/905e5UI)
 
 * Select 'Accept these Settings', and let it keep going. 
 * You will then be prompted to setup the kernel configuration. Just hit enter on 'Standard Kernel'. 
 * The installation should finish. Disconnect the CD/ISO and reboot.
 * You will then be presented with the following:
-![pfSense initial start](http://imgur.com/6Sr1Lpn)
+[PIC - pfSense initial start](http://imgur.com/6Sr1Lpn)
 
 * Select option '1) Assign Interfaces'
 * We will not be setting up any VLANs, so type 'n'.
@@ -110,13 +112,13 @@ Then, it should dump you on this screen:
 * For the 'LAN' interface, we will be selecting 'em1'.
 * For the 'Opt1' interface(what will be called the NSM-network), we will select 'em2'
 * After all that, it should look just like the picture below:
-![Network assignment](http://imgur.com/bebqqjP)
+[PIC - Network assignment](http://imgur.com/bebqqjP)
 
 * Now we wait for pfSense to configure those interfaces.
 * Once that's done, we'll setup IP addressing for the interfaces.
 * Now you should be back at the "Welcome to pfSense ...." screen with 16 numbered options.
 * We will now select option "2) Set interface(s) IP address"
-![IP Set](http://imgur.com/KDv0qSV)
+[PIC - IP Set](http://imgur.com/KDv0qSV)
 
 First, we'll configure the 'WAN' interface (em0)
 * You will want to enter y to Configuring the 'WAN' interface via DHCP, as this will allow you to be in a coffee shop and have pfsense be able to access the internet.
