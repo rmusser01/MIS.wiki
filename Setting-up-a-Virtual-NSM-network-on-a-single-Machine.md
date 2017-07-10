@@ -2,6 +2,8 @@
 
 #### End Goal: Create virtualized network capable of performing network monitoring and analysis from a single machine. For this example, I will be using VMware Workstation on Linux. The process is the same for VMware workstation on Windows. The process is slightly different on VMware Fusions. 
 
+* I would also recommend checking out the book 'Applied Network Security Monitoring' if this is of any interest to you. The book is worth its weight in gold in relation to network security monitoring/analysis.
+* [Link - non-affiliate](https://www.amazon.com/Applied-Network-Security-Monitoring-Collection/dp/0124172083)
 
 #### Disclaimer:
 * I will not be posting specific instructions for VMware Fusions or Oracle Virtualbox, but will have a link to a page explaining how to configure virtual networks in both. 
